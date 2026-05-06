@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-o", "main.exe",
+        "main.cpp",
+        "src/glad.c",
+        "-I./include",
+        "-I\"C:/msys64/mingw64/include\"",
+        "-L\"C:/msys64/mingw64/lib\"",
+        "-lglfw3",
+        "-lopengl32",
+        "-lgdi32"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Run",
+      "type": "shell",
+      "command": ".\\main.exe",
+      "dependsOn": "Build",
+      "group": "test"
+    }
+  ]
+}
